@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{result}{Theorem (PROVED)}
+\newtheorem*{corollary}{Corollary (PROVED)}
+\newcommand{\ee}{\mathrm e}
+\title{Equal parameter counts do not restore log-concavity\\of a shifted gamma series}
+\author{Unrefereed, AI-assisted research note}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\noindent For positive vectors \(a,b\) of the same length \(r\), put
+\[
+ f(s;x)=\sum_{k=0}^\infty\frac{x^k}{k!}
+             \prod_{i=1}^r\frac{\Gamma(s+k+a_i)}{\Gamma(s+k+b_i)} .
+\]
+Write \(e_j\) for the elementary symmetric function of degree \(j\), with
+\(e_0=1\). Condition (13) of Kalmykov and Karp~\cite{kk} asks, at equal
+lengths, that \(e_j(b)/e_j(a)\le e_{j-1}(b)/e_{j-1}(a)\) for \(1\le j\le r\).
+All numbering follows arXiv:1611.06724v1. The journal version retains
+equations (9), (10), (13), Theorem 3 (p.~574), and Conjecture 1 (p.~576).
+The conjecture would extend the integer shift \(\alpha\) in Theorem 3 to
+all real \(\alpha\ge0\) when \(\mu\ge1\). For \(\alpha=\beta=1/2\) it predicts
+that \(D_\mu(x)=f(\mu+1/2;x)^2-f(\mu;x)f(\mu+1;x)\) is nonnegative for
+\(x\ge0\) and that each Taylor coefficient is nonnegative.
+Earlier counterexamples have unequal parameter counts. The function and
+coefficient records each list \(p=q\) as open under Scope assessment~\cite{prior}.
+
+\begin{result}
+For each real \(u\ge1\), take \(a_i=2,\ b_i=1\) for every \(i\), set
+\(m=u+3/2,\ t=m/(m+1)\), and choose \(x=t^r\). Whenever
+\[
+       \left(1+\frac{1}{4m(m+1)}\right)^r>9,
+\]
+one has \(f(u+1/2;x)^2<f(u;x)f(u+1;x)\).
+At \(u=1\) a sharper estimate gives this reversal for every integer
+\(r\ge50\) with \(x=(5/7)^r\).
+\end{result}
+
+\begin{proof}
+For \(0\le j\le r\) the symmetric ratio is
+\(\binom rj/(\binom rj 2^j)=2^{-j}\), so all the required inequalities hold.
+The recurrence \(\Gamma(z+1)=z\Gamma(z)\) turns each gamma ratio into
+\(s+k+1\). Hence at the chosen \(x\)
+\[
+ f(s;t^r)=\sum_{k=0}^{\infty}\frac{\big((s+1+k)t^k\big)^r}{k!}.
+\]
+The series converges for each of the three shifts, since its consecutive
+term ratio is \(t^r(1+1/(s+1+k))^r/(k+1)\), which tends to zero.
+
+The choice of \(t\) makes the \(k=0\) and \(k=1\) terms equal at the
+midpoint. The \(k=1\) term is larger on the left and the \(k=0\) term is
+larger on the right, since their base ratio \((s+2)t/(s+1)\) decreases in
+\(s\). At the midpoint write \(h_k=(m+k)t^k\).
+Since \(t(m+k+1)\le m+k\) (equivalently \(0\le k\)), the sequence
+decreases weakly from \(h_0=m\). At each outer shift retain a single
+positive term, of index \(1\) on the left and \(0\) on the right. This gives
+\[
+ \begin{aligned}
+ f(u+1/2;t^r)&\le \ee\, m^r,\\
+ f(u;t^r)&\ge ((m+1/2)t)^r,\qquad
+ f(u+1;t^r)\ge(m+1/2)^r .
+ \end{aligned}
+\]
+Dividing the product of these two lower bounds by \(m^{2r}\) gives
+\[
+ \left(\frac{(m+1/2)^2}{m(m+1)}\right)^r
+   = \left(1+\frac{1}{4m(m+1)}\right)^r.
+\]
+The base exceeds one for each \(u\), so every sufficiently large \(r\)
+works. Indeed, \(\ee=\sum 1/k!<3\), since \(k!\ge2^{k-1}\) for \(k\ge2\)
+with strict inequality for \(k\ge3\). Our hypothesis now makes the product
+of the outer values greater than the square of the middle value.
+
+For the sharper bound, put \(\rho=h_2/m=m(m+2)/(m+1)^2<1\).
+Since \(h_0=h_1=m\) and \(h_k\le h_2\) for \(k\ge2\),
+\[
+  2\le \frac{f(u+1/2;t^r)}{m^r}
+    \le 2+(\ee-2)\rho^r \le 2+\rho^r .
+\]
+At \(u=1\), \(\rho=45/49\) and the endpoint base is \(36/35\).
+Exact rational arithmetic gives
+\((2+(45/49)^{50})^2 < (36/35)^{50}\).
+The left side decreases with the exponent and the right side increases,
+so this comparison suffices for every \(r\ge50\).
+\end{proof}
+
+\begin{corollary}
+In the same family at \(u=1\), the coefficient of \(x\) in \(D_1(x)\)
+is strictly negative exactly when \(r\ge23\).
+\end{corollary}
+\begin{proof}
+The series for \(f\) converges absolutely for every real \(x\) by the
+ratio test, so its products have the usual Cauchy coefficients.
+A negative value of \(D_u(x)\) for \(x>0\) already forces a negative
+coefficient. To find one explicitly, observe that the constant and linear terms
+of \(f(s;x)\) are \((s+1)^r\) and \((s+2)^r x\). Multiplication at the three
+shifts gives
+\[
+ [x]D_1(x)
+    =2(35/4)^r-8^r-9^r .
+\]
+After division by \((35/4)^r\), the sign is that of \(2-S(r)\), where
+\(S(t)=(32/35)^t+(36/35)^t\). The sum \(S\) is convex on \(\mathbb R\)
+because each term is the exponential of a linear function. Here \(S(0)=2\)
+and exact integer arithmetic gives
+\(32^{22}+36^{22}<2\cdot35^{22}\) and \(32^{23}+36^{23}>2\cdot35^{23}\).
+The chord from \(0\) to \(22\) gives \(S(r)\le2\) for \(0\le r\le22\).
+If \(S(r)\le2\) for any \(r\ge23\), the chord from \(0\) to \(r\) would
+give \(S(23)\le2\), a contradiction. The half-shifts obey the coefficient
+hypothesis \(\alpha\le\beta+1\).
+\end{proof}
+
+\noindent\textbf{COMPUTER-CHECKED.}
+The ratio of the midpoint square to the endpoint product lies in
+\((842/1000,843/1000)\) at \(r=50\) and in \((406/1000,407/1000)\)
+at \(r=80\). The exact calculation cancels the common factor \(\ee^{2x}\).
+For \(P(k)=(s+1+k)^r\), Newton's formula
+\(P(k)=\sum_{j=0}^r\binom{k}{j}\Delta^jP(0)\) gives
+\[
+ \ee^{-x} f(s;x)=\sum_{j=0}^r \frac{x^j}{j!}\Delta^jP(0),
+\]
+because \(\sum_{k\ge j}\binom{k}{j}x^k/k!=\ee^x x^j/j!\).
+
+\noindent\emph{Acknowledgment.} A Claude-assisted review supplied by the
+project owner suggested the coefficient corollary and isolating the two
+equal midpoint terms.
+
+\begin{thebibliography}{2}
+\bibitem{kk} S. I. Kalmykov and D. B. Karp,
+\emph{Log-concavity and Tur\'an-type inequalities for the generalized
+hypergeometric function}, Analysis Mathematica 43 (2017), 567--580.
+\href{https://arxiv.org/abs/1611.06724v1}{arXiv:1611.06724v1},
+Section 3, Conjecture 1. \href{https://doi.org/10.1007/s10476-017-0503-z}{Journal article}.
+\bibitem{prior} trureturing, records on the shifted gamma Tur\'anian,
+\href{https://www.trureturing.org/research/kalmykov-karp-pfq-conjecture-one-function/}{function inequality}
+and \href{https://www.trureturing.org/research/kalmykov-karp-pfq-conjecture-one-coefficients/}{coefficient inequality},
+accessed 28 November 2026.
+\end{thebibliography}
+\end{document}
