@@ -39,8 +39,8 @@ a fixed length are outside its scope. No priority claim is made.
 [Original statement](https://arxiv.org/pdf/1611.06724v1#page=6) ·
 [Printed version](https://dmkrp.wordpress.com/wp-content/uploads/2017/12/kalmykov-karp-log-concavity-and-turan-for-generalized-hypergeometric.pdf#page=10) ·
 [Function follow-up](https://www.trureturing.org/research/kalmykov-karp-pfq-conjecture-one-function/) ·
-[Coefficient follow-up](https://www.trureturing.org/research/kalmykov-karp-pfq-conjecture-one-coefficients/) ·
-[Literature search record](../../targets/equal-length-gamma.md)
+[Coefficient follow-up](https://www.trureturing.org/research/kalmykov-karp-pfq-conjecture-one-coefficients/)
+The dated search record is kept in private working notes.
 
 ## Proof and verification
 
@@ -72,13 +72,13 @@ a fixed length are outside its scope. No priority claim is made.
   `Quot.sound`. The file introduces no axioms and uses no proof placeholders.
 
 **COMPUTER-CHECKED (replay).** Run from the repository root with Python 3
-and the repository's [pinned Lean project](../../Lab/lean-toolchain).
+and the [pinned Lean project](lakefile.toml).
 The checks used Lean 4.36.0 and mathlib commit
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
 ```sh
-python3 results/equal-length-gamma/verify.py
-cd Lab
-lake env lean ../results/equal-length-gamma/EqualLength.lean
+python3 verify.py
+lake exe cache get
+lake build
 ```
 
